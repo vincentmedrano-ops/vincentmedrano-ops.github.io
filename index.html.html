@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vincent Nathaniel B. Medrano — Portfolio</title>
+  <meta name="description" content="Computer Engineering student at BatStateU TNEU Alangilan combining prompt engineering, AI-assisted building, technical research & documentation, and operations project management." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif (Italic), JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS — OBSIDIAN SPOTLIGHT + PLANT DOCTOR SLATE
+       ========================================================================= */
+    :root {
+      --bg-obsidian: #050608;
+      --bg-slate: #0A0E17;
+      --bg-card: rgba(10, 14, 23, 0.72);
+      --bg-card-solid: #0c101a;
+      --bg-glass: rgba(12, 16, 26, 0.65);
+
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+
+      /* Project Signature Accents */
+      --accent-emerald: #00FF66;
+      --accent-purple: #2E1E4F;
+      --accent-amber: #F59E0B;
+      --accent-silver: #E5E7EB;
+      --accent-cyan: #38BDF8;
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 9999px;
+
+      --max-w: 1120px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-emerald);
+      outline-offset: 2px;
+    }
+
+    ::selection {
+      background: rgba(0, 255, 102, 0.22);
+      color: #ffffff;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 2rem;
+      }
+    }
+
+    .serif-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* =========================================================================
+       FLOATING GLASS PILL NAVIGATION BAR
+       ========================================================================= */
+    .nav-wrapper {
+      position: fixed;
+      top: 1rem;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 0 1rem;
+      pointer-events: none;
+    }
+
+    .nav-pill {
+      pointer-events: auto;
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem 0.6rem 0.5rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(10, 14, 23, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-monogram {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    .brand-name {
+      display: none;
+    }
+
+    @media (min-width: 480px) {
+      .brand-name {
+        display: inline;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-pill);
+      transition: color 180ms ease, background-color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: #ffffff;
+      color: #050608;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.18);
+      transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background-color 180ms ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background: #f1f5f9;
+      box-shadow: 0 0 28px rgba(0, 255, 102, 0.28);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      pointer-events: auto;
+      max-width: 880px;
+      margin: 0.6rem auto 0;
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      background: rgba(10, 14, 23, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       MICRO-PILL SECTION BADGES & HEADINGS
+       ========================================================================= */
+    .section {
+      position: relative;
+      padding: 5.5rem 0;
+      scroll-margin-top: 5.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 7rem 0;
+      }
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+      flex-shrink: 0;
+    }
+
+    .section-heading {
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 1rem 0;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 38rem;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* =========================================================================
+       MOUSE-FOLLOWING SPOTLIGHT GLASS CARDS
+       ========================================================================= */
+    .spotlight-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      transition: border-color 260ms var(--ease), transform 260ms var(--ease), box-shadow 260ms var(--ease);
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      --spot-color: rgba(255, 255, 255, 0.08);
+      --spot-border: rgba(255, 255, 255, 0.22);
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(520px circle at var(--mouse-x) var(--mouse-y), var(--spot-color), transparent 45%);
+      opacity: 0;
+      transition: opacity 280ms ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: var(--spot-border);
+    }
+
+    .spotlight-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+    }
+
+    /* =========================================================================
+       HERO SECTION — ARCHITECTURAL OBSIDIAN SPOTLIGHT
+       ========================================================================= */
+    .hero {
+      position: relative;
+      padding: 8.5rem 0 4.5rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 10.5rem 0 5.5rem;
+      }
+    }
+
+    /* Top-lit monochrome spotlight + curved architectural SVG grid */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-beam {
+      position: absolute;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1100px, 140vw);
+      height: 540px;
+      background:
+        radial-gradient(ellipse 55% 65% at 50% 15%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 40%, transparent 72%),
+        radial-gradient(ellipse 35% 40% at 50% 10%, rgba(0, 255, 102, 0.06) 0%, transparent 65%);
+      filter: blur(8px);
+    }
+
+    .hero-waves {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1440px;
+      max-width: none;
+      height: 620px;
+      opacity: 0.45;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 48rem;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6.2vw, 4.5rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      margin: 0 0 1.5rem 0;
+      color: #ffffff;
+    }
+
+    .hero-title .serif-italic {
+      font-size: 1.08em;
+      color: #f8fafc;
+      text-shadow: 0 0 36px rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 38rem;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.82rem 1.55rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), background-color 200ms ease, border-color 200ms ease;
+    }
+
+    .btn-pill-glow {
+      background: #ffffff;
+      color: #050608;
+      box-shadow: 0 0 32px rgba(0, 255, 102, 0.22), 0 0 16px rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-pill-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 42px rgba(0, 255, 102, 0.36), 0 0 20px rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-pill-glass {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-pill-glass:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Subtle Horizontal Marquee Strip */
+    .marquee-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1.75rem;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 2.5rem;
+      animation: marqueeScroll 34s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+    }
+
+    .marquee-sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =========================================================================
+       EDITORIAL MISSION + ASYMMETRIC ABOUT BENTO GRID
+       ========================================================================= */
+    .mission-statement {
+      font-size: clamp(1.55rem, 3.2vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+      margin: 0 0 3.25rem 0;
+      max-width: 54rem;
+      color: var(--text-primary);
+    }
+
+    .mission-muted {
+      color: var(--text-dim);
+    }
+
+    .about-bento {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 900px) {
+      .about-bento {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+
+    .about-wide-card {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      background:
+        linear-gradient(180deg, rgba(10, 14, 23, 0.85), rgba(5, 6, 8, 0.95)),
+        radial-gradient(circle at 80% 20%, rgba(0, 255, 102, 0.06), transparent 55%);
+    }
+
+    .geo-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at 75% 25%, black, transparent 75%);
+      -webkit-mask-image: radial-gradient(circle at 75% 25%, black, transparent 75%);
+      pointer-events: none;
+    }
+
+    .location-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .pst-clock {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-emerald);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 255, 102, 0.06);
+      border: 1px solid rgba(0, 255, 102, 0.18);
+    }
+
+    .about-bio-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.85rem 0;
+    }
+
+    .about-bio-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 0 0 1.75rem 0;
+    }
+
+    .about-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mini-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+    }
+
+    .about-right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 520px) {
+      .stats-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .stat-card {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .stat-number {
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .stat-dot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary);
+    }
+
+    .quote-card {
+      padding: 1.65rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(15, 20, 32, 0.9), rgba(8, 10, 16, 0.95));
+    }
+
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      line-height: 0.6;
+      color: var(--accent-emerald);
+      opacity: 0.65;
+      margin-bottom: 0.65rem;
+    }
+
+    .quote-text {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--text-primary);
+      margin: 0 0 0.75rem 0;
+    }
+
+    .quote-author {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    /* =========================================================================
+       HOW I WORK — 4-COLUMN INTERACTIVE BENTO STRIP
+       ========================================================================= */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 2.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .workflow-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .workflow-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .workflow-card {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .workflow-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .workflow-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.55rem 0;
+      color: #ffffff;
+    }
+
+    .workflow-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .workflow-visual {
+      width: 100%;
+      height: 104px;
+      border-radius: 12px;
+      background: rgba(5, 6, 8, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0.5rem;
+    }
+
+    .cursor-blink {
+      animation: blink 1.1s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to { opacity: 0; }
+    }
+
+    /* =========================================================================
+       SELECTED WORK — COLOR-FINGERPRINTED BENTO SHOWCASE
+       ========================================================================= */
+    .work-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+
+    @media (min-width: 820px) {
+      .work-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      padding: 0.48rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      transition: all 180ms var(--ease);
+    }
+
+    .filter-btn:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .filter-btn.active {
+      background: #ffffff;
+      color: #050608;
+      border-color: #ffffff;
+      font-weight: 500;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+
+    @media (min-width: 768px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .project-card {
+      text-align: left;
+      width: 100%;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      color: inherit;
+      background: var(--bg-card);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Project Signature Hover Fingerprints */
+    .project-card[data-theme="plant-doctor"] {
+      --spot-color: rgba(0, 255, 102, 0.14);
+      --spot-border: rgba(0, 255, 102, 0.42);
+      --proj-accent: #00FF66;
+    }
+
+    .project-card[data-theme="dhamras"] {
+      --spot-color: rgba(245, 158, 11, 0.14);
+      --spot-border: rgba(245, 158, 11, 0.45);
+      --proj-accent: #F59E0B;
+    }
+
+    .project-card[data-theme="sentry"] {
+      --spot-color: rgba(229, 231, 235, 0.12);
+      --spot-border: rgba(229, 231, 235, 0.36);
+      --proj-accent: #E5E7EB;
+    }
+
+    .project-card[data-theme="astra"] {
+      --spot-color: rgba(56, 189, 248, 0.14);
+      --spot-border: rgba(56, 189, 248, 0.42);
+      --proj-accent: #38BDF8;
+    }
+
+    .project-preview {
+      position: relative;
+      height: 175px;
+      width: 100%;
+      background: #07090e;
+      border-bottom: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Monochrome at rest, illuminates softly on hover */
+    .project-preview svg {
+      width: 100%;
+      height: 100%;
+      filter: saturate(0.15) opacity(0.82);
+      transition: filter 340ms var(--ease), transform 340ms var(--ease);
+    }
+
+    .project-card:hover .project-preview svg {
+      filter: saturate(1) opacity(1);
+      transform: scale(1.025);
+    }
+
+    .project-body {
+      padding: 1.5rem 1.6rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      transition: border-color 240ms ease, color 240ms ease;
+    }
+
+    .project-card:hover .role-badge {
+      border-color: var(--spot-border);
+      color: #ffffff;
+    }
+
+    .role-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--text-dim);
+      transition: background-color 240ms ease, box-shadow 240ms ease;
+    }
+
+    .project-card:hover .role-dot {
+      background: var(--proj-accent);
+      box-shadow: 0 0 10px var(--proj-accent);
+    }
+
+    .project-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .project-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.55rem 0;
+      color: #ffffff;
+    }
+
+    .project-summary {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+      margin: 0;
+    }
+
+    .project-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag-pill {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .card-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 200ms ease;
+    }
+
+    .project-card:hover .card-link-row {
+      color: #ffffff;
+    }
+
+    .card-arrow {
+      transition: transform 220ms var(--ease);
+    }
+
+    .project-card:hover .card-arrow {
+      transform: translateX(4px);
+    }
+
+    /* =========================================================================
+       CAPABILITIES & HONEST TOOLKIT
+       ========================================================================= */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 2.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .cap-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cap-card {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cap-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(0, 255, 102, 0.08);
+    }
+
+    .cap-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    .cap-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .tools-bar {
+      margin-top: 1.5rem;
+      padding: 1.5rem 1.75rem;
+      border-radius: var(--radius-md);
+      background: rgba(10, 14, 23, 0.55);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .tools-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    .tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .tool-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-secondary);
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+
+    .tool-pill:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       CONTACT CTA BENTO CARD & FOOTER
+       ========================================================================= */
+    .cta-card {
+      position: relative;
+      padding: 3.25rem 1.75rem;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(ellipse 65% 55% at 50% 0%, rgba(255, 255, 255, 0.1), transparent 70%),
+        linear-gradient(180deg, rgba(14, 19, 31, 0.9), rgba(7, 9, 14, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .cta-card {
+        padding: 4.5rem 3rem;
+      }
+    }
+
+    .cta-title {
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 auto 1rem;
+      max-width: 36rem;
+    }
+
+    .cta-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin: 0 auto 2.25rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 2rem 0 2.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    /* =========================================================================
+       GLASSMORPHIC CASE STUDY MODAL
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms ease, visibility 220ms ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 7, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .modal-panel {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 44rem;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      background: #0A0E17;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 240ms var(--ease);
+    }
+
+    .modal-overlay.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-accent-bar {
+      height: 3px;
+      width: 100%;
+      background: var(--modal-accent, #ffffff);
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem 1.75rem 1.25rem;
+      background: rgba(10, 14, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .modal-close {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .modal-body {
+      padding: 1.65rem 1.75rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .modal-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--modal-accent, #94A3B8);
+      margin: 0 0 0.4rem 0;
+    }
+
+    .modal-text {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.75rem;
+      border-top: 1px solid var(--border-hairline);
+      background: rgba(5, 6, 8, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    /* =========================================================================
+       TOAST NOTIFICATION
+       ========================================================================= */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-pill);
+      background: rgba(10, 14, 23, 0.95);
+      border: 1px solid rgba(0, 255, 102, 0.35);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 24px rgba(0, 255, 102, 0.15);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating Glass Pill Navigation -->
+  <div class="nav-wrapper">
+    <header class="nav-pill">
+      <a href="#top" class="brand-link" aria-label="Back to top">
+        <span class="brand-monogram" id="nav-monogram">VM</span>
+        <span class="brand-name" id="nav-name">Vincent Medrano</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#capabilities">Capabilities</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#contact" class="nav-cta">Let's Talk →</a>
+        <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg id="icon-open" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" width="18" height="18" style="display:none;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="#about" class="drawer-link">About</a>
+      <a href="#work" class="drawer-link">Work</a>
+      <a href="#workflow" class="drawer-link">Workflow</a>
+      <a href="#capabilities" class="drawer-link">Capabilities</a>
+      <a href="#contact" class="drawer-link">Let's Talk →</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- 1. HERO SECTION -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-beam"></div>
+        <!-- Clean architectural curved spotlight wave lines -->
+        <svg class="hero-waves" viewBox="0 0 1440 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="waveFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+              <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M-80 120 Q 720 420 1520 120" stroke="url(#waveFade)" stroke-width="1" />
+          <path d="M-80 180 Q 720 480 1520 180" stroke="url(#waveFade)" stroke-width="1" />
+          <path d="M-80 240 Q 720 540 1520 240" stroke="url(#waveFade)" stroke-width="1" />
+          <path d="M-80 300 Q 720 600 1520 300" stroke="url(#waveFade)" stroke-width="1" />
+          <path d="M120 0 Q 720 300 1320 0" stroke="url(#waveFade)" stroke-width="1" />
+          <line x1="720" y1="0" x2="720" y2="340" stroke="url(#waveFade)" stroke-width="1" stroke-dasharray="3 6" />
+        </svg>
+      </div>
+
+      <div class="container">
+        <div id="hero-content" class="hero-content"></div>
+        <div class="marquee-wrap" aria-label="Core focus areas and tools">
+          <div id="marquee-track" class="marquee-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT & OPERATIONS (EDITORIAL MISSION + ASYMMETRIC BENTO) -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-badge">
+          <span class="badge-dot"></span>
+          <span>ABOUT &amp; OPERATIONS</span>
+        </div>
+        <p id="mission-statement" class="mission-statement"></p>
+        <div id="about-bento" class="about-bento"></div>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED WORK (COLOR-FINGERPRINTED BENTO SHOWCASE) -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="work-header">
+          <div>
+            <div class="section-badge">
+              <span class="badge-dot"></span>
+              <span>SELECTED WORK</span>
+            </div>
+            <h2 class="section-heading">Projects &amp; <span class="serif-italic">Initiatives</span></h2>
+            <p class="section-sub">Monochrome at rest—hover or open any card to reveal its project design fingerprint and exact role breakdown.</p>
+          </div>
+          <div id="filter-pills" class="filter-pills" role="tablist" aria-label="Filter projects by category"></div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. HOW I WORK (4-COLUMN INTERACTIVE BENTO STRIP) -->
+    <section id="workflow" class="section">
+      <div class="container">
+        <div class="section-badge">
+          <span class="badge-dot"></span>
+          <span>HOW I WORK</span>
+        </div>
+        <h2 class="section-heading">Directing AI to <span class="serif-italic">build</span>, <span class="serif-italic">document</span>, and <span class="serif-italic">ship</span>.</h2>
+        <p class="section-sub">A transparent, structured workflow focused on clear specifications, rapid AI-assisted prototyping, real-device verification, and honest documentation.</p>
+        <div id="workflow-grid" class="workflow-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. CAPABILITIES & HONEST TOOLKIT -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-badge">
+          <span class="badge-dot"></span>
+          <span>CAPABILITIES</span>
+        </div>
+        <h2 class="section-heading">Honest <span class="serif-italic">Strengths</span> &amp; Toolkit</h2>
+        <p class="section-sub">Clear distinction between core hands-on strengths and the environments I work with through AI-assisted workflows.</p>
+
+        <div id="cap-grid" class="cap-grid"></div>
+
+        <div class="tools-bar">
+          <p class="tools-label">Tools Used (AI-Assisted &amp; Operations)</p>
+          <div id="tools-list" class="tools-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT CTA BENTO CARD -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div id="cta-card" class="cta-card"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy"></span>
+      <span>BatStateU TNEU Alangilan · AI-Assisted Builder &amp; Operations PM</span>
+    </div>
+  </footer>
+
+  <!-- Accessible Glassmorphic Case Study Modal -->
+  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+    <div id="modal-panel" class="modal-panel" role="document">
+      <div id="modal-accent-bar" class="modal-accent-bar"></div>
+      <div class="modal-header">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;margin-bottom:0.55rem;">
+            <span id="modal-role" class="role-badge" style="color:#fff;"></span>
+            <span id="modal-year" class="project-year"></span>
+          </div>
+          <h3 id="modal-title" style="margin:0;font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;color:#fff;"></h3>
+        </div>
+        <button id="modal-close-btn" type="button" class="modal-close" aria-label="Close modal">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <span>Case Study Breakdown</span>
+        <button id="modal-esc-btn" type="button" style="background:none;border:none;color:inherit;font-family:inherit;font-size:inherit;padding:0;">ESC to close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="badge-dot"></span>
+    <span id="toast-text">Email copied to clipboard</span>
+  </div>
+
+  <!-- =========================================================================
+       PORTFOLIO DATA & INTERACTIVE SCRIPT
+       Edit ONLY PORTFOLIO_DATA below to update your entire site.
+       ========================================================================= -->
+  <script>
+    const PORTFOLIO_DATA = {
+      profile: {
+        monogram: 'VM',
+        shortName: 'Vincent Medrano',
+        fullName: 'Vincent Nathaniel B. Medrano',
+        statusBadge: 'Open to Tech-Ops, QA, Documentation & PM Roles',
+        heroSubtitle:
+          'Computer Engineering student at BatStateU Alangilan combining prompt engineering, AI-assisted development, structured documentation, and operations project management.',
+        // Replace with your real email and links before deploying
+        email: 'vincent.medrano@example.com',
+        github: '#',   // e.g. 'https://github.com/yourusername'
+        linkedin: '#', // e.g. 'https://linkedin.com/in/yourusername'
+        resume: '#',   // e.g. './Vincent_Medrano_Resume.pdf'
+      },
+
+      marqueeItems: [
+        'Prompt Engineering',
+        'VS Code',
+        'Flutter (AI-Assisted)',
+        'Firebase',
+        'GitHub',
+        'Technical Documentation',
+        'Astra Developers',
+      ],
+
+      about: {
+        missionLead: 'I bridge ideas and execution—',
+        missionRest:
+          'directing generative AI to prototype software, structuring complex documentation, and keeping real-world operations on track.',
+        location: 'Based in Batangas, Philippines',
+        bioTitle: 'Computer Engineering & Operations',
+        bioText:
+          'Studying BS Computer Engineering (CpE-3102) at Batangas State University – TNEU Alangilan Campus. I balance AI-assisted software prototyping with student-organization operations, event logistics, and live hosting as Master of Ceremonies.',
+        bioChips: ['BatStateU Alangilan', 'CpE-3102', 'AI-Assisted Builder', 'Event Host (MC)'],
+        stat1Number: '4',
+        stat1Label: 'Featured Projects & Initiatives',
+        stat1Pills: [
+          { name: 'Plant Doctor', color: '#00FF66' },
+          { name: 'DHAMRAS', color: '#F59E0B' },
+          { name: 'SENTRY', color: '#E5E7EB' },
+          { name: 'Astra Ops', color: '#38BDF8' },
+        ],
+        stat2Number: 'PM',
+        stat2Label: 'Operations Dept., Astra Developers — Transitioned from Event Coordinator (Sept 2026)',
+        quote:
+          "Good AI-assisted work isn't about typing syntax from scratch—it's about clear specs, catching what breaks, and owning the finished result.",
+        quoteAuthor: '— Working Philosophy',
+      },
+
+      workflow: [
+        {
+          index: '01',
+          title: 'Scope & Prompt',
+          description:
+            'Translating messy goals into structured prompts, constraints, and step-by-step specs.',
+          visualType: 'prompt',
+        },
+        {
+          index: '02',
+          title: 'AI-Assisted Build',
+          description:
+            'Directing generative AI to scaffold interfaces, wire cloud services, and iterate fast.',
+          visualType: 'nodes',
+        },
+        {
+          index: '03',
+          title: 'Test & Debug',
+          description:
+            'Running builds on real devices, catching edge cases, fixing broken states, and verifying outputs.',
+          visualType: 'checklist',
+        },
+        {
+          index: '04',
+          title: 'Document & Ship',
+          description:
+            'Writing clear architecture docs, organizing files, and coordinating teams to deliver on schedule.',
+          visualType: 'doc',
+        },
+      ],
+
+      categories: ['All', 'AI-Assisted Builds', 'Research & Docs', 'Operations & PM'],
+
+      projects: [
+        {
+          id: 'plant-doctor',
+          theme: 'plant-doctor',
+          accentColor: '#00FF66',
+          category: 'AI-Assisted Builds',
+          year: 'May 2026',
+          title: 'Plant Doctor',
+          role: 'AI-Assisted Builder & Coordinator',
+          summary:
+            'Cross-platform mobile app for on-device plant leaf disease diagnostics across 38 classes, designed with a high-contrast dark mode UI for outdoor visibility and an 85% confidence threshold gate.',
+          tags: ['Prompt Engineering', 'Flutter (AI-Assisted)', 'On-Device Diagnostics', 'Dark-Mode UX'],
+          modal: {
+            overview:
+              'A cross-platform Flutter mobile prototype built for on-device plant leaf disease screening across 38 classes, styled in deep tech-slate (#0A0E17) with neon emerald (#00FF66) accents for outdoor readability.',
+            contribution:
+              'Scoped the app direction and UI concept, directed generative AI workflows to scaffold screens and diagnostic logic, managed build iterations, and ran physical Android device testing via USB debugging.',
+            challenge:
+              'Preventing misleading predictions on unclear or non-leaf photos. Resolved by specifying and verifying an 85% confidence threshold gate that prompts the user to retake a clearer photo instead of showing a false match.',
+            outcome:
+              'Delivered a working cross-platform mobile prototype demonstrated in May 2026 and maintained as a flagship portfolio build.',
+            tools: ['Prompt Engineering', 'VS Code', 'Flutter & Dart (AI-Assisted)', 'On-Device Mobile Testing'],
+          },
+        },
+        {
+          id: 'dhamras',
+          theme: 'dhamras',
+          accentColor: '#F59E0B',
+          category: 'AI-Assisted Builds',
+          year: 'May 2026',
+          title: 'DHAMRAS',
+          role: 'AI-Assisted Builder & Systems Organizer',
+          summary:
+            'Digital Heritage Asset Management System—a structured inspection logging web & mobile platform featuring elevated data cards, organized file architecture, and Firebase Cloud Firestore integration.',
+          tags: ['Prompt Engineering', 'Flutter (AI-Assisted)', 'Firebase Firestore', 'Structured UI'],
+          modal: {
+            overview:
+              'A structured web and mobile inspection logging platform designed to organize, track, and preserve heritage asset records using a deep preservation purple (#2E1E4F) and warm amber (#F59E0B) interface.',
+            contribution:
+              'Organized the repository file structure, guided AI-assisted UI and data-card scaffolding, configured Firebase Cloud Firestore collections, and coordinated end-to-end feature verification.',
+            challenge:
+              'Keeping multi-field heritage inspection logs clean and easy to scan across desktop and mobile viewports. Solved by structuring elevated data cards and consistent field hierarchies.',
+            outcome:
+              'Shipped a functional inspection logging platform in May 2026 with structured cloud storage and clear project organization.',
+            tools: ['Prompt Engineering', 'VS Code', 'Flutter (AI-Assisted)', 'Firebase Cloud Firestore', 'GitHub'],
+          },
+        },
+        {
+          id: 'sentry',
+          theme: 'sentry',
+          accentColor: '#E5E7EB',
+          category: 'Research & Docs',
+          year: 'Nov – Dec 2026',
+          title: 'SENTRY',
+          role: 'Researcher & Documentation',
+          summary:
+            'Smart campus parking and gate access initiative for BatStateU Alangilan. Owned system documentation standards, design constraint mapping, evaluation figure captions, and Chapter 5 academic reporting.',
+          tags: ['Technical Documentation', 'System Research', 'Academic Writing', 'Evaluation Reporting'],
+          modal: {
+            overview:
+              'Smart Entry, Navigation, Tracking, Recognition, and Yard Management (SENTRY) is a collaborative group engineering project for BatStateU TNEU – Alangilan Campus.',
+            contribution:
+              'Served strictly as Researcher and Documentation lead. Authored design constraints, design standards, evaluation figure captions, and Chapter 5 academic results synthesis. Software and hardware modules were built by teammates.',
+            challenge:
+              'Translating complex engineering outputs from multiple teammates into cohesive, verifiable academic documentation without misstating metrics or scope.',
+            outcome:
+              'Delivered structured, team-verified technical documentation and final academic paper sections aligned strictly with project evaluation data.',
+            tools: ['Technical Research', 'Academic Writing', 'Google Workspace', 'Data Synthesis & QA'],
+          },
+        },
+        {
+          id: 'astra-operations',
+          theme: 'astra',
+          accentColor: '#38BDF8',
+          category: 'Operations & PM',
+          year: '2026 – Present',
+          title: 'Astra Developers — Operations & Events',
+          role: 'Project Manager (Operations Dept.)',
+          summary:
+            'Leading operations planning and event coordination at BatStateU Alangilan—including hosting/MC duties (PiCSPro & Cyber Warrior Internship Program), "Light Up Thursday" booth execution, and futuristic booth conceptualization.',
+          tags: ['Project Management', 'Operations', 'Event Hosting (MC)', 'Booth Design'],
+          modal: {
+            overview:
+              'Student-organization leadership role at Astra Developers (BatStateU Alangilan), transitioning from Event Coordinator to Project Manager under the Operations Department in September 2026.',
+            contribution:
+              'Planned event logistics and department workflows, conceptualized futuristic booth designs, coordinated the "Light Up Thursday" booth execution, and hosted live programs as Master of Ceremonies.',
+            challenge:
+              'Keeping student-run tech events, booth builds, and live program timelines running smoothly under tight campus schedules.',
+            outcome:
+              'Consistent execution of campus tech events—including serving as MC and delivering the welcome address for the PiCSPro & Cyber Warrior Internship Program.',
+            tools: ['Project Management', 'Event Coordination', 'Master of Ceremonies (MC)', 'Google Workspace', 'OBS Studio'],
+          },
+        },
+      ],
+
+      capabilities: [
+        {
+          icon: 'spark',
+          title: 'Prompt Engineering & AI Workflows',
+          description:
+            'Structuring requirements, guiding AI code generation, iterative troubleshooting, and turning natural language into functional prototypes.',
+        },
+        {
+          icon: 'doc',
+          title: 'Research, Documentation & QA',
+          description:
+            'System architecture documentation, academic & technical writing, test verification on physical devices, and clear reporting.',
+        },
+        {
+          icon: 'ops',
+          title: 'Operations & Project Management',
+          description:
+            'Cross-team coordination, event execution, live hosting (MC), booth design logistics, and organized file/workflow management.',
+        },
+      ],
+
+      tools: [
+        'Generative AI / LLMs',
+        'Visual Studio Code',
+        'Flutter & Dart (AI-Assisted)',
+        'Python & Google Colab (AI-Assisted)',
+        'Firebase / Firestore',
+        'GitHub',
+        'NI Multisim',
+        'OBS Studio',
+        'Google Workspace',
+      ],
+    };
+
+    // =========================================================================
+    // HELPERS & INLINE SVG GENERATORS
+    // =========================================================================
+    let activeCategory = 'All';
+    let lastFocusedEl = null;
+    let toastTimer = null;
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    function copyEmail() {
+      const email = PORTFOLIO_DATA.profile.email;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`Copied ${email}`);
+      } catch (e) {
+        showToast(email);
+      }
+    }
+
+    function getWorkflowSVG(type) {
+      if (type === 'prompt') {
+        return `
+          <svg viewBox="0 0 240 84" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <rect x="10" y="14" width="220" height="56" rx="12" fill="#0B101B" stroke="rgba(255,255,255,0.12)" />
+            <text x="24" y="38" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">Define spec &amp; constraints</text>
+            <rect x="24" y="47" width="96" height="6" rx="3" fill="rgba(255,255,255,0.12)" />
+            <rect x="124" y="45" width="2" height="10" fill="#00FF66" class="cursor-blink" />
+            <circle cx="204" cy="42" r="13" fill="rgba(0,255,102,0.14)" stroke="#00FF66" stroke-width="1.2" />
+            <path d="M199 42H209M209 42L205 38M209 42L205 46" stroke="#00FF66" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>`;
+      }
+      if (type === 'nodes') {
+        return `
+          <svg viewBox="0 0 240 84" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <path d="M48 24 C 90 24, 88 42, 118 42" stroke="rgba(0,255,102,0.45)" stroke-width="1.3" stroke-dasharray="3 3" />
+            <path d="M48 60 C 90 60, 88 42, 118 42" stroke="rgba(255,255,255,0.2)" stroke-width="1.3" />
+            <path d="M148 42 H 192" stroke="rgba(0,255,102,0.65)" stroke-width="1.4" />
+            <rect x="16" y="14" width="32" height="20" rx="6" fill="#0E1525" stroke="rgba(255,255,255,0.16)" />
+            <rect x="16" y="50" width="32" height="20" rx="6" fill="#0E1525" stroke="rgba(255,255,255,0.16)" />
+            <circle cx="133" cy="42" r="16" fill="rgba(0,255,102,0.12)" stroke="#00FF66" stroke-width="1.4" />
+            <circle cx="133" cy="42" r="5" fill="#00FF66" />
+            <rect x="192" y="28" width="32" height="28" rx="7" fill="#0E1525" stroke="rgba(0,255,102,0.4)" />
+            <rect x="200" y="38" width="16" height="3" rx="1.5" fill="#00FF66" />
+            <rect x="200" y="44" width="11" height="3" rx="1.5" fill="rgba(255,255,255,0.25)" />
+          </svg>`;
+      }
+      if (type === 'checklist') {
+        return `
+          <svg viewBox="0 0 240 84" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <rect x="20" y="12" width="200" height="17" rx="5" fill="#0E1525" stroke="rgba(255,255,255,0.08)" />
+            <circle cx="32" cy="20.5" r="4.5" fill="rgba(0,255,102,0.18)" stroke="#00FF66" stroke-width="1.2" />
+            <path d="M30 20.5L31.5 22L34.5 19" stroke="#00FF66" stroke-width="1.2" stroke-linecap="round" />
+            <rect x="44" y="18.5" width="94" height="4" rx="2" fill="rgba(255,255,255,0.35)" />
+
+            <rect x="20" y="33.5" width="200" height="17" rx="5" fill="#0E1525" stroke="rgba(255,255,255,0.08)" />
+            <circle cx="32" cy="42" r="4.5" fill="rgba(0,255,102,0.18)" stroke="#00FF66" stroke-width="1.2" />
+            <path d="M30 42L31.5 43.5L34.5 40.5" stroke="#00FF66" stroke-width="1.2" stroke-linecap="round" />
+            <rect x="44" y="40" width="122" height="4" rx="2" fill="rgba(255,255,255,0.35)" />
+
+            <rect x="20" y="55" width="200" height="17" rx="5" fill="#0E1525" stroke="rgba(0,255,102,0.22)" />
+            <circle cx="32" cy="63.5" r="4.5" fill="rgba(0,255,102,0.18)" stroke="#00FF66" stroke-width="1.2" />
+            <path d="M30 63.5L31.5 65L34.5 62" stroke="#00FF66" stroke-width="1.2" stroke-linecap="round" />
+            <rect x="44" y="61.5" width="76" height="4" rx="2" fill="#00FF66" opacity="0.8" />
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 240 84" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <rect x="26" y="10" width="188" height="64" rx="8" fill="#0E1525" stroke="rgba(255,255,255,0.1)" />
+          <rect x="40" y="22" width="54" height="5" rx="2.5" fill="#F59E0B" />
+          <rect x="40" y="34" width="156" height="4" rx="2" fill="rgba(255,255,255,0.25)" />
+          <rect x="40" y="44" width="132" height="4" rx="2" fill="rgba(255,255,255,0.15)" />
+          <rect x="40" y="56" width="44" height="6" rx="3" fill="rgba(245,158,11,0.25)" stroke="#F59E0B" stroke-width="0.9" />
+          <rect x="92" y="56" width="56" height="6" rx="3" fill="rgba(255,255,255,0.08)" />
+        </svg>`;
+    }
+
+    function getProjectPreviewSVG(theme) {
+      if (theme === 'plant-doctor') {
+        return `
+          <svg viewBox="0 0 480 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="480" height="180" fill="#0A0E17" />
+            <radialGradient id="pdGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#00FF66" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#0A0E17" stop-opacity="0" />
+            </radialGradient>
+            <rect width="480" height="180" fill="url(#pdGlow)" />
+            <!-- Minimalist Scanner Frame -->
+            <rect x="165" y="28" width="150" height="124" rx="14" fill="rgba(5,6,8,0.75)" stroke="rgba(0,255,102,0.35)" />
+            <path d="M180 48V40H188M300 48V40H292M180 132V140H188M300 132V140H292" stroke="#00FF66" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Stylized Leaf Node -->
+            <path d="M240 116C240 116 212 98 216 70C236 66 264 80 264 102C264 114 240 116 240 116Z" fill="rgba(0,255,102,0.12)" stroke="#00FF66" stroke-width="1.6" />
+            <path d="M240 116L228 84" stroke="#00FF66" stroke-width="1.3" stroke-linecap="round" />
+            <!-- Confidence Gate Pill -->
+            <rect x="336" y="68" width="96" height="44" rx="10" fill="rgba(10,14,23,0.9)" stroke="rgba(0,255,102,0.28)" />
+            <text x="350" y="86" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8">CONFIDENCE</text>
+            <text x="350" y="102" fill="#00FF66" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">≥ 85% GATE</text>
+          </svg>`;
+      }
+      if (theme === 'dhamras') {
+        return `
+          <svg viewBox="0 0 480 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="480" height="180" fill="#100B1C" />
+            <radialGradient id="dhGlow" cx="30%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#2E1E4F" stop-opacity="0.85" />
+              <stop offset="65%" stop-color="#F59E0B" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#0A0E17" stop-opacity="0" />
+            </radialGradient>
+            <rect width="480" height="180" fill="url(#dhGlow)" />
+            <!-- Elevated Heritage Data Cards -->
+            <rect x="44" y="34" width="184" height="112" rx="12" fill="rgba(15,12,28,0.88)" stroke="rgba(245,158,11,0.38)" />
+            <rect x="60" y="50" width="66" height="6" rx="3" fill="#F59E0B" />
+            <rect x="60" y="66" width="144" height="5" rx="2.5" fill="rgba(255,255,255,0.22)" />
+            <rect x="60" y="79" width="112" height="5" rx="2.5" fill="rgba(255,255,255,0.12)" />
+            <rect x="60" y="104" width="64" height="22" rx="6" fill="rgba(245,158,11,0.14)" stroke="rgba(245,158,11,0.45)" />
+            <text x="72" y="118" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="8">LOGGED</text>
+
+            <rect x="250" y="46" width="184" height="88" rx="12" fill="rgba(46,30,79,0.42)" stroke="rgba(255,255,255,0.14)" />
+            <rect x="266" y="64" width="84" height="5" rx="2.5" fill="rgba(255,255,255,0.45)" />
+            <rect x="266" y="78" width="142" height="4" rx="2" fill="rgba(255,255,255,0.16)" />
+            <rect x="266" y="92" width="118" height="4" rx="2" fill="rgba(255,255,255,0.12)" />
+            <circle cx="408" cy="110" r="8" fill="rgba(245,158,11,0.2)" stroke="#F59E0B" stroke-width="1.2" />
+          </svg>`;
+      }
+      if (theme === 'sentry') {
+        return `
+          <svg viewBox="0 0 480 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="480" height="180" fill="#07080C" />
+            <radialGradient id="seGlow" cx="50%" cy="0%" r="75%">
+              <stop offset="0%" stop-color="#E5E7EB" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#07080C" stop-opacity="0" />
+            </radialGradient>
+            <rect width="480" height="180" fill="url(#seGlow)" />
+            <!-- Architectural Documentation Blueprint -->
+            <rect x="86" y="28" width="308" height="124" rx="12" fill="rgba(14,16,22,0.9)" stroke="rgba(229,231,235,0.24)" />
+            <line x1="186" y1="28" x2="186" y2="152" stroke="rgba(229,231,235,0.12)" />
+            <rect x="104" y="48" width="60" height="5" rx="2.5" fill="#E5E7EB" />
+            <rect x="104" y="64" width="48" height="4" rx="2" fill="rgba(229,231,235,0.28)" />
+            <rect x="104" y="78" width="54" height="4" rx="2" fill="rgba(229,231,235,0.2)" />
+            <rect x="104" y="92" width="42" height="4" rx="2" fill="rgba(229,231,235,0.2)" />
+            <text x="206" y="54" fill="#E5E7EB" font-family="JetBrains Mono, monospace" font-size="9">CH.5 · DOCUMENTATION &amp; QA</text>
+            <rect x="206" y="68" width="164" height="4" rx="2" fill="rgba(229,231,235,0.3)" />
+            <rect x="206" y="80" width="142" height="4" rx="2" fill="rgba(229,231,235,0.18)" />
+            <rect x="206" y="98" width="74" height="32" rx="6" fill="rgba(229,231,235,0.06)" stroke="rgba(229,231,235,0.2)" />
+            <rect x="290" y="98" width="80" height="32" rx="6" fill="rgba(229,231,235,0.06)" stroke="rgba(229,231,235,0.2)" />
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 480 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="480" height="180" fill="#070B12" />
+          <radialGradient id="asGlow" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.2" />
+            <stop offset="60%" stop-color="#00FF66" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#070B12" stop-opacity="0" />
+          </radialGradient>
+          <rect width="480" height="180" fill="url(#asGlow)" />
+          <!-- Hexagonal Portal Wireframe -->
+          <polygon points="240,26 296,58 296,122 240,154 184,122 184,58" fill="rgba(56,189,248,0.06)" stroke="#38BDF8" stroke-width="1.4" />
+          <polygon points="240,44 280,67 280,113 240,136 200,113 200,67" fill="none" stroke="rgba(0,255,102,0.45)" stroke-width="1.1" stroke-dasharray="4 4" />
+          <circle cx="240" cy="90" r="14" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="1.3" />
+          <text x="54" y="94" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">OPS · PM</text>
+          <text x="342" y="94" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="9">ASTRA DEV</text>
+        </svg>`;
+    }
+
+    function getCapIcon(type) {
+      if (type === 'spark') {
+        return `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/></svg>`;
+      }
+      if (type === 'doc') {
+        return `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`;
+      }
+      return `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>`;
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderHero() {
+      const p = PORTFOLIO_DATA.profile;
+      document.getElementById('nav-monogram').textContent = p.monogram;
+      document.getElementById('nav-name').textContent = p.shortName;
+      document.getElementById('footer-copy').textContent = `© ${new Date().getFullYear()} ${p.fullName}`;
+
+      document.getElementById('hero-content').innerHTML = `
+        <div class="section-badge" style="margin-bottom:1.6rem;">
+          <span class="badge-dot"></span>
+          <span>${esc(p.statusBadge)}</span>
+        </div>
+        <h1 class="hero-title">
+          Turning <span class="serif-italic">prompts</span> into working systems.
+        </h1>
+        <p class="hero-subtitle">${esc(p.heroSubtitle)}</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn-pill btn-pill-glow">Explore Selected Work →</a>
+          <button type="button" id="hero-copy-btn" class="btn-pill btn-pill-glass">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Copy Email
+          </button>
+        </div>
+      `;
+
+      document.getElementById('hero-copy-btn').addEventListener('click', copyEmail);
+
+      // Duplicate marquee items for seamless infinite loop
+      const items = [...PORTFOLIO_DATA.marqueeItems, ...PORTFOLIO_DATA.marqueeItems];
+      document.getElementById('marquee-track').innerHTML = items
+        .map((item) => `<span class="marquee-item"><span>${esc(item)}</span><span class="marquee-sep"></span></span>`)
+        .join('');
+    }
+
+    function renderAbout() {
+      const a = PORTFOLIO_DATA.about;
+      document.getElementById('mission-statement').innerHTML = `
+        ${esc(a.missionLead)} <span class="mission-muted">${esc(a.missionRest)}</span>
+      `;
+
+      document.getElementById('about-bento').innerHTML = `
+        <div class="spotlight-card about-wide-card">
+          <div class="geo-grid-bg" aria-hidden="true"></div>
+          <div class="spotlight-inner" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="location-bar">
+                <span class="location-pill">
+                  <span class="badge-dot"></span>
+                  ${esc(a.location)}
+                </span>
+                <span id="pst-clock" class="pst-clock">PST --:--:--</span>
+              </div>
+              <h3 class="about-bio-title">${esc(a.bioTitle)}</h3>
+              <p class="about-bio-text">${esc(a.bioText)}</p>
+            </div>
+            <div class="about-meta-row">
+              ${a.bioChips.map((c) => `<span class="mini-chip">${esc(c)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right-stack">
+          <div class="stats-row">
+            <div class="spotlight-card stat-card">
+              <div class="spotlight-inner" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.85rem;">
+                <div>
+                  <div class="stat-number">${esc(a.stat1Number)}</div>
+                  <p class="stat-label">${esc(a.stat1Label)}</p>
+                </div>
+                <div class="stat-pills">
+                  ${a.stat1Pills
+                    .map(
+                      (p) =>
+                        `<span class="stat-dot-pill"><span style="width:5px;height:5px;border-radius:9999px;background:${p.color};"></span>${esc(p.name)}</span>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-card stat-card">
+              <div class="spotlight-inner" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.85rem;">
+                <div class="stat-number">${esc(a.stat2Number)}</div>
+                <p class="stat-label">${esc(a.stat2Label)}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-card quote-card">
+            <div class="spotlight-inner">
+              <div class="quote-mark">“</div>
+              <p class="quote-text">${esc(a.quote)}</p>
+              <p class="quote-author">${esc(a.quoteAuthor)}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWorkflow() {
+      document.getElementById('workflow-grid').innerHTML = PORTFOLIO_DATA.workflow
+        .map(
+          (step) => `
+          <div class="spotlight-card workflow-card">
+            <div class="spotlight-inner" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;">
+              <div>
+                <p class="workflow-index">${esc(step.index)} · STEP</p>
+                <h3 class="workflow-title">${esc(step.title)}</h3>
+                <p class="workflow-desc">${esc(step.description)}</p>
+              </div>
+              <div class="workflow-visual">${getWorkflowSVG(step.visualType)}</div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function renderFilters() {
+      const container = document.getElementById('filter-pills');
+      container.innerHTML = PORTFOLIO_DATA.categories
+        .map((cat) => {
+          const active = cat === activeCategory;
+          return `<button type="button" role="tab" aria-selected="${active}" class="filter-btn ${active ? 'active' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>`;
+        })
+        .join('');
+
+      container.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderFilters();
+          renderProjects();
+          bindSpotlights();
+        });
+      });
+    }
+
+    function renderProjects() {
+      const list =
+        activeCategory === 'All'
+          ? PORTFOLIO_DATA.projects
+          : PORTFOLIO_DATA.projects.filter((p) => p.category === activeCategory);
+
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = list
+        .map(
+          (proj) => `
+          <button type="button" class="spotlight-card project-card" data-theme="${esc(proj.theme)}" data-id="${esc(proj.id)}" aria-label="Open case study for ${esc(proj.title)}">
+            <div class="spotlight-inner" style="display:flex;flex-direction:column;height:100%;">
+              <div class="project-preview">${getProjectPreviewSVG(proj.theme)}</div>
+              <div class="project-body">
+                <div>
+                  <div class="project-meta">
+                    <span class="role-badge"><span class="role-dot"></span>${esc(proj.role)}</span>
+                    <span class="project-year">${esc(proj.year)}</span>
+                  </div>
+                  <h3 class="project-title">${esc(proj.title)}</h3>
+                  <p class="project-summary">${esc(proj.summary)}</p>
+                </div>
+                <div class="project-footer">
+                  <div class="tag-row">
+                    ${proj.tags.map((t) => `<span class="tag-pill">${esc(t)}</span>`).join('')}
+                  </div>
+                  <div class="card-link-row">
+                    <span>Open Case Study</span>
+                    <span class="card-arrow">→</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </button>
+        `
+        )
+        .join('');
+
+      grid.querySelectorAll('.project-card').forEach((card) => {
+        card.addEventListener('click', () => openModal(card.getAttribute('data-id'), card));
+      });
+    }
+
+    function renderCapabilities() {
+      document.getElementById('cap-grid').innerHTML = PORTFOLIO_DATA.capabilities
+        .map(
+          (cap) => `
+          <div class="spotlight-card cap-card">
+            <div class="spotlight-inner" style="display:flex;flex-direction:column;gap:1rem;">
+              <div class="cap-icon">${getCapIcon(cap.icon)}</div>
+              <h3 class="cap-title">${esc(cap.title)}</h3>
+              <p class="cap-desc">${esc(cap.description)}</p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('tools-list').innerHTML = PORTFOLIO_DATA.tools
+        .map((tool) => `<span class="tool-pill">${esc(tool)}</span>`)
+        .join('');
+    }
+
+    function renderContact() {
+      const p = PORTFOLIO_DATA.profile;
+      const extAttr = (url) => (url && url !== '#' ? 'target="_blank" rel="noopener noreferrer"' : '');
+
+      document.getElementById('cta-card').innerHTML = `
+        <div class="section-badge" style="margin-bottom:1.25rem;">
+          <span class="badge-dot"></span>
+          <span>GET IN TOUCH</span>
+        </div>
+        <h2 class="cta-title">Have a project, role, or <span class="serif-italic">collaboration</span> in mind?</h2>
+        <p class="cta-desc">Reach out for AI-assisted prototyping, technical research &amp; documentation, QA testing, or operations project management.</p>
+        <div class="cta-actions">
+          <button type="button" id="cta-copy-btn" class="btn-pill btn-pill-glow">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Copy Email
+          </button>
+          <a href="${esc(p.github)}" ${extAttr(p.github)} class="btn-pill btn-pill-glass">GitHub ↗</a>
+          <a href="${esc(p.linkedin)}" ${extAttr(p.linkedin)} class="btn-pill btn-pill-glass">LinkedIn ↗</a>
+          <a href="${esc(p.resume)}" ${extAttr(p.resume)} class="btn-pill btn-pill-glass">Resume PDF ↗</a>
+        </div>
+      `;
+
+      document.getElementById('cta-copy-btn').addEventListener('click', copyEmail);
+    }
+
+    // =========================================================================
+    // MODAL & INTERACTIVE EFFECTS
+    // =========================================================================
+    function openModal(id, triggerEl) {
+      const proj = PORTFOLIO_DATA.projects.find((p) => p.id === id);
+      if (!proj) return;
+
+      lastFocusedEl = triggerEl || document.activeElement;
+      const panel = document.getElementById('modal-panel');
+      panel.style.setProperty('--modal-accent', proj.accentColor);
+
+      document.getElementById('modal-role').innerHTML = `<span class="role-dot" style="background:${proj.accentColor};box-shadow:0 0 8px ${proj.accentColor};"></span>${esc(proj.role)}`;
+      document.getElementById('modal-year').textContent = proj.year;
+      document.getElementById('modal-title').textContent = proj.title;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div>
+          <h4 class="modal-label">Overview</h4>
+          <p class="modal-text">${esc(proj.modal.overview)}</p>
+        </div>
+        <div>
+          <h4 class="modal-label">My Contribution</h4>
+          <p class="modal-text">${esc(proj.modal.contribution)}</p>
+        </div>
+        <div>
+          <h4 class="modal-label">Challenge &amp; Resolution</h4>
+          <p class="modal-text">${esc(proj.modal.challenge)}</p>
+        </div>
+        <div>
+          <h4 class="modal-label">Outcome</h4>
+          <p class="modal-text">${esc(proj.modal.outcome)}</p>
+        </div>
+        <div>
+          <h4 class="modal-label">Tools &amp; Methods</h4>
+          <div class="tag-row" style="margin-top:0.5rem;">
+            ${proj.modal.tools.map((t) => `<span class="tag-pill">${esc(t)}</span>`).join('')}
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('modal-close-btn').focus();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('project-modal');
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+    }
+
+    function bindSpotlights() {
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        if (card.dataset.spotBound) return;
+        card.dataset.spotBound = 'true';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    function startPSTClock() {
+      const el = document.getElementById('pst-clock');
+      if (!el) return;
+      const update = () => {
+        try {
+          const now = new Date();
+          const fmt = new Intl.DateTimeFormat('en-PH', {
+            timeZone: 'Asia/Manila',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true,
+          }).format(now);
+          el.textContent = `PST ${fmt}`;
+        } catch (e) {
+          el.textContent = 'PST (UTC+8)';
+        }
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    function init() {
+      renderHero();
+      renderAbout();
+      renderWorkflow();
+      renderFilters();
+      renderProjects();
+      renderCapabilities();
+      renderContact();
+      bindSpotlights();
+      startPSTClock();
+
+      // Mobile drawer
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+
+      const setDrawer = (open) => {
+        drawer.classList.toggle('open', open);
+        iconOpen.style.display = open ? 'none' : 'block';
+        iconClose.style.display = open ? 'block' : 'none';
+        menuBtn.setAttribute('aria-expanded', String(open));
+      };
+
+      menuBtn.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
+      document.querySelectorAll('.drawer-link').forEach((link) => {
+        link.addEventListener('click', () => setDrawer(false));
+      });
+
+      // Modal close handlers
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-esc-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
